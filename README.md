@@ -41,9 +41,9 @@ release's `SHA256SUMS`, unpacks it and runs its `install-server.sh`, which:
 - finds every `bfeserver*.service` unit that runs the dedicated server and
   writes a drop-in that starts `/opt/bfeserver/rust/current/bfeserver` instead,
   keeping the unit's name, user, state folder and limits;
-- keeps the server's game data when the release can use it, otherwise prepares
-  new data from `--game` (the folder holding `GameData` of your own Steam or
-  GOG copy) and points the unit at it;
+- keeps the server's prepared data when the release can use it. To prepare
+  data, pass `--game` the installation folder for either game or a parent
+  folder containing both owned installations;
 - restarts each server that nobody plays on; a busy one moves at its next
   restart;
 - without any server unit, sets up `bfeserver.service` from scratch.
@@ -58,6 +58,36 @@ and the game data mount; the engine mount is no longer used:
 
 ```sh
 docker compose build --pull && docker compose up -d
+```
+
+## Game data and playlists
+
+The server can host Battlefront (2004), Battlefront II (2005), or a playlist
+that moves between them. In `config.json`, set `data` to the prepared library
+folder. The 2004 game uses `maps/`, `sides/`, `common/` and `audio/` directly
+inside it. To reuse the 2005 game from your launcher, copy its complete
+`swbf2/.content/` folder to `<library>/swbf2/.content/`, including its hidden
+preparation file. A 2005-only library needs just that part.
+
+This rotation plays Naboo in the 2004 game, then Mos Eisley Hero Assault in
+the 2005 game.
+
+```json
+{
+  "data": "/srv/bfe/game-data",
+  "rotation": ["swbf1/nab2:rep:conquest", "swbf2/tat2:gcw:eli"]
+}
+```
+
+An existing 2004 server keeps its playlist when it updates. For Compose, mount
+the library read-only at `/game-data` using the example in `compose.yml`.
+Set the saved `data` path to `/game-data`, or run Compose with
+`BFE_DATA_DIR=/game-data` in its environment. Keep the state volume at
+`/data`. The server can check the saved playlist against those mounted files
+before you start a battle.
+
+```sh
+docker compose run --rm server /opt/bfeserver/bfeserver --check-content
 ```
 
 ## Running bfeserver
@@ -80,6 +110,6 @@ developers and publishers of the original games. Star Wars, Battlefront, Steam
 and GOG are trademarks of their respective owners.
 
 No original game files are included or distributed with this server, its
-image or its releases. Each server prepares its game data from the operator's
-own Steam or GOG copy of Star Wars: Battlefront (Classic, 2004), and that
-prepared data stays on the operator's machine.
+image or its releases. Operators prepare game data from their own PC copies
+of Star Wars: Battlefront (2004) or Star Wars: Battlefront II (2005).
+Prepared data stays on the operator's machine.

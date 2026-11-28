@@ -2,11 +2,28 @@
 # get-bfeserver.sh: download the newest Battlefront Eternal dedicated server (bfeserver) archive,
 # check it against the release's SHA256SUMS, and run its install-server.sh with your arguments.
 #
-#   sudo sh get-bfeserver.sh [--game DIR] [--now] [...]   (install-server.sh --help lists them)
+#   sudo sh get-bfeserver.sh [--game DIR] [--now] [...]
 #
 # It installs a new server, or moves every server that runs the earlier Node.js server to
 # bfeserver, keeping each one's configuration, identity, bans, ports and service name.
 set -eu
+case ${1:-} in
+  -h|--help)
+    cat <<'USAGE'
+Usage: sudo sh get-bfeserver.sh [--game DIR] [--root DIR] [--state DIR] [--now]
+
+For --game, use an owned Battlefront (2004) or Battlefront II (2005)
+installation, or the folder containing both installations.
+
+Servers with a current prepared library can keep their existing data path.
+The 2004 files sit directly in that folder. The 2005 files sit under
+swbf2/.content/ in the same folder. A playlist can use either game or both.
+
+--root selects the install folder and --state selects a new server's state
+folder. --now also restarts servers that have players connected.
+USAGE
+    exit 0 ;;
+esac
 BASE=${BFE_DOWNLOADS:-https://get.battlefronteternal.com/downloads/latest}
 case $(uname -m) in
   x86_64|amd64) ARCH=amd64 ;;

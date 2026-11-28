@@ -1,6 +1,8 @@
 # bfeserver, the Battlefront Eternal dedicated server, from a release's server archive (checked
 # against the release's SHA256SUMS). The state volume (/data) of the earlier Node.js image works
-# as it is: same files, same owner (uid 1000).
+# as it is: same files, same owner (uid 1000). Mount the prepared library read-only.
+# Its root holds the 2004 data and its swbf2/.content/ folder holds the 2005 data.
+# The saved "data" setting or BFE_DATA_DIR selects that root inside the container.
 FROM debian:trixie-slim
 ARG BFE_DOWNLOADS=https://get.battlefronteternal.com/downloads/latest
 RUN apt-get update \
