@@ -9,9 +9,11 @@ services:
     mem_limit: 1g
     memswap_limit: 1g
     cpus: 2
+    environment:
+      - BFE_DATA_DIR
     volumes:
       - state:/data
-      # Game data prepared from your own copy of the game (config.json "data", or BFE_DATA_DIR):
+      # Mount the library for either game or both, then set "data" or BFE_DATA_DIR to /game-data.
       # - /path/to/prepared-data:/game-data:ro
     tmpfs: [/tmp]
     logging:
