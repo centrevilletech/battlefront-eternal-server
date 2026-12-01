@@ -1,13 +1,21 @@
 # Battlefront Eternal server
 
-This repository held the Node.js dedicated server of Battlefront Eternal up to
-preview 331. That server is retired: the dedicated server is now `bfeserver`,
-built from the main repository
+Deployment scripts and Docker packaging (`get-bfeserver.sh`, `Dockerfile`,
+`compose.yml` and systemd unit) for `bfeserver`, the headless Rust dedicated
+server of [Battlefront Eternal](https://github.com/centrevilletech/battlefront-eternal)
+(<https://battlefronteternal.com>). It serves both *Star Wars: Battlefront*
+(2004) and *Star Wars: Battlefront II* (2005), including mixed playlists of
+both games, up to 64 players (32 a side) with bots filling empty slots, on
+Linux x64 and ARM64 with no GPU.
+
+The server source itself (`rust/bfe-server`) lives in the main repository
 ([centrevilletech/battlefront-eternal](https://github.com/centrevilletech/battlefront-eternal),
-`rust/bfe-server`, docs/native-server.md) and published with every release.
-Clients of the current release cannot join a Node.js server, and Electron
-clients of preview 331 cannot join `bfeserver`: the two simulations differ, and
-each side tells the player which one is out of date.
+[docs/native-server.md](https://github.com/centrevilletech/battlefront-eternal/blob/main/docs/native-server.md))
+and is published with every release. Up to preview 331 this repository held the
+earlier Node.js dedicated server, which is now retired. Clients of the current
+release cannot join a Node.js server, and Electron clients of preview 331
+cannot join `bfeserver`: the two simulations differ, and each side tells the
+player which one is out of date.
 
 `bfeserver` reads the same `config.json`, `identity.json`, `operator-token`,
 `operator.sqlite` (bans and scores) and `master-ban-key` as the Node.js server
